@@ -2,8 +2,19 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doses de medicamentos: Adulto (PS) e Pediatria</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b2a8f">
+<meta name="description" content="AdulPed: doses de medicamentos e protocolos de urgência para adulto (PS) e pediatria. Funciona offline.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AdulPed">
+<meta name="application-name" content="AdulPed">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>AdulPed · Doses de medicamentos: Adulto (PS) e Pediatria</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%20100%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23fff%22/%3E%3Csvg%20x%3D%224%22%20y%3D%2221%22%20width%3D%2292%22%20height%3D%2252%22%20viewBox%3D%220%200%20200%20112%22%3E%3Cpath%20d%3D%22M108%2033%20190%206%20187%2036z%22%20fill%3D%22%231e2a78%22%20stroke%3D%22%231e2a78%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M12%2084%20106%2081%2014%20108z%22%20fill%3D%22%231e2a78%22%20stroke%3D%22%231e2a78%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2276%22%20textLength%3D%22170%22%20lengthAdjust%3D%22spacingAndGlyphs%22%20font-family%3D%22Segoe%20UI%2Csystem-ui%2C-apple-system%2CRoboto%2CHelvetica%2CArial%2Csans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22300%22%20fill%3D%22%231e2a78%22%3EAdulPed%3C/text%3E%3C/svg%3E%3C/svg%3E">
 <style>
 :root{--bg:#f1f5f9;--card:#fff;--ink:#132033;--mut:#5d6b7e;--line:#dbe3ec;--pri:#5b3fd1;--prid:#43299f;--prit:#efebff;--grn:#0f7a55;--grnt:#e3f5ee;--red:#c0262d;--redt:#fde8e8;--amb:#94600a;--ambt:#fff3d6;--sky:#0369a1;--skyt:#e0f2fe}
 *{box-sizing:border-box;min-width:0}
@@ -14,7 +25,8 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid #f2b705;outline-offset:2px}
 header{background:linear-gradient(90deg,#3b2a8f,#5b3fd1);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0003}
 .hd{max-width:1500px;margin:auto;padding:12px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.hd h1{margin:0;font-size:21px;font-weight:800}.hd h1 small{display:block;font-size:12.5px;font-weight:400;opacity:.8}
+.logo{display:flex;align-items:center;flex:none;background:#fff;border-radius:12px;padding:2px 8px;box-shadow:0 2px 8px #0003}.logo svg{display:block}.logo span{font-size:24px;font-weight:900;letter-spacing:-.5px;color:#d9f99d;line-height:1}.logo span b{color:#fbcfe8;font-weight:900}
+.hd h1{margin:0;padding-left:14px;border-left:2px solid #ffffff55;font-size:21px;font-weight:800}.hd h1 small{display:block;font-size:12.5px;font-weight:400;opacity:.8}
 .pac{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .campo{display:flex;align-items:center;gap:8px}
 .campo label{font-weight:700;font-size:14px}
@@ -27,6 +39,32 @@ header{background:linear-gradient(90deg,#3b2a8f,#5b3fd1);color:#fff;position:sti
 .wrap{max-width:1500px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr) 360px;gap:18px;padding:16px 18px 50px;align-items:start}
 @media(max-width:1250px){.wrap{grid-template-columns:230px minmax(0,1fr)}.rx{grid-column:1/-1}}
 @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}nav.side{position:static!important;max-height:none!important}}
+header{padding-top:env(safe-area-inset-top)}
+.menubt{display:none}
+.navbg{position:fixed;inset:0;background:#0007;z-index:40}
+@media(max-width:760px){
+ body{font-size:16px;-webkit-text-size-adjust:100%}
+ .hd{padding:8px 12px;gap:8px 10px}
+ .menubt{display:grid;gap:4px;align-content:center;justify-items:center;width:44px;height:44px;border:1px solid #ffffff55;background:#ffffff1f;border-radius:10px;padding:0;order:-1}
+ .menubt span{display:block;width:20px;height:2px;background:#fff;border-radius:2px}
+ .logo{padding:1px 5px;border-radius:9px}.logo svg{width:68px;height:38px}
+ .hd h1{font-size:14.5px;padding-left:10px;flex:1 1 150px}.hd h1 small{display:none}
+ .pac{margin-left:0;width:100%;gap:8px;flex-wrap:nowrap}
+ .campo{gap:5px}.campo label{font-size:12.5px}
+ .box2 input{height:40px;width:70px;font-size:21px}.box2 input.id{width:52px;font-size:19px}.box2 select{height:40px;font-size:16px;padding:0 4px}.box2 span{padding:0 6px 0 0;font-size:14px}
+ .bt-novo{padding:8px 10px;font-size:13px;margin-left:auto;white-space:nowrap}
+ .wrap{padding:10px 10px 40px;gap:12px}
+ nav.side{position:fixed!important;top:0!important;left:0;bottom:0;width:min(86vw,340px);max-height:none!important;z-index:50;border-radius:0 14px 14px 0;transform:translateX(-105%);transition:transform .2s;padding:calc(10px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom));box-shadow:4px 0 24px #0004}
+ body.navopen nav.side{transform:none}
+ body.navopen{overflow:hidden}
+ .busca,.fg input,.fg select,.fg textarea,.ctrl input,.ctrl select,.it select,.sv input,.rep .fg input,.rep .fg select,.rep .fg textarea,.rxa input{font-size:16px!important}
+ main h2{font-size:20px}
+ .rx{position:static}
+ footer{padding:0 10px calc(30px + env(safe-area-inset-bottom))}
+}
+.nv-c{display:none}
+@media(max-width:760px){.nv-l{display:none}.nv-c{display:inline}}
+
 nav.side{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
 .busca{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:15px}
 nav.side h4{display:flex;align-items:center;gap:9px;margin:14px 0 6px;font-size:15.5px;font-weight:800;color:#111;background:#fff;border:2px solid #111;border-radius:9px;padding:8px 12px;letter-spacing:.2px;line-height:1.25}
@@ -194,16 +232,18 @@ footer{max-width:1500px;margin:auto;padding:0 18px 30px;color:var(--mut);font-si
 </head>
 <body>
 <header><div class="hd">
+  <button type="button" class="menubt" id="menubt" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidenav"><span></span><span></span><span></span></button>
+  <div class="logo" title="AdulPed"><svg viewBox="0 0 200 112" width="100" height="56" role="img" aria-label="AdulPed"><path d="M108 33 190 6 187 36z" fill="#1e2a78" stroke="#1e2a78" stroke-width="2" stroke-linejoin="round"/><path d="M12 84 106 81 14 108z" fill="#1e2a78" stroke="#1e2a78" stroke-width="2" stroke-linejoin="round"/><text x="16" y="76" textLength="170" lengthAdjust="spacingAndGlyphs" font-family="Segoe UI,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="44" font-weight="300" fill="#1e2a78">AdulPed</text></svg></div>
   <h1>Doses de medicamentos: Adulto (PS) e Pediatria<small>Prescrição pelo peso · protocolos de urgência · injetáveis adulto no PS</small></h1>
   <div class="pac">
     <div class="campo"><label for="peso">Peso</label><div class="box2"><input id="peso" type="number" inputmode="decimal" min="0.5" max="150" step="0.1" placeholder="kg" autocomplete="off"><span>kg</span></div></div>
     <div class="campo"><label for="idade">Idade</label><div class="box2"><input id="idade" class="id" type="number" min="0" max="216" step="1" placeholder="—" autocomplete="off"><select id="idu" aria-label="Unidade da idade"><option value="a">anos</option><option value="m">meses</option></select></div></div>
-    <button class="bt-novo" id="novo">Novo paciente</button>
+    <button class="bt-novo" id="novo" title="Novo paciente (limpar)"><span class="nv-l">Novo paciente</span><span class="nv-c">Novo</span></button>
   </div>
 </div></header>
 
 <div class="wrap">
-  <nav class="side" aria-label="Categorias"><input class="busca" id="busca" type="search" placeholder="Buscar medicamento…" autocomplete="off"><div id="menu"></div><a href="#pix" class="pixlink" id="pixlink">💚 Contribua com nosso projeto (PIX)</a></nav>
+  <div class="navbg" id="navbg" hidden></div><nav class="side" id="sidenav" aria-label="Categorias"><input class="busca" id="busca" type="search" placeholder="Buscar medicamento…" autocomplete="off"><div id="menu"></div><a href="#pix" class="pixlink" id="pixlink">💚 Contribua com nosso projeto (PIX)</a></nav>
   <main id="main"></main>
   <aside class="rx">
     <h2>Receita</h2>
@@ -1893,6 +1933,16 @@ addEventListener('hashchange',()=>{const f=$('#rep-f');if(f&&!f.hidden)$('#rep-o
 const PIX_CHAVE='dc7e6c36-9148-41cf-b3b9-f3713b4bbb91';
 $('#pix-copiar').onclick=async()=>{try{await navigator.clipboard.writeText(PIX_CHAVE)}catch{const x=document.createElement('textarea');x.value=PIX_CHAVE;document.body.append(x);x.select();document.execCommand('copy');x.remove()}toast('Chave PIX copiada. Cole no app do seu banco em "Pix → Pagar com chave". Obrigado!')};
 $('#pixlink').onclick=e=>{e.preventDefault();$('#pix').scrollIntoView({behavior:'smooth',block:'center'})};
+// ---------- Celular: menu em gaveta ----------
+const nav=$('#sidenav'),nbg=$('#navbg'),mb=$('#menubt'),movel=()=>matchMedia('(max-width:760px)').matches;
+function navAbrir(on){document.body.classList.toggle('navopen',on);nbg.hidden=!on;mb.setAttribute('aria-expanded',on);if(on)setTimeout(()=>$('#busca').focus({preventScroll:true}),220)}
+mb.onclick=()=>navAbrir(!document.body.classList.contains('navopen'));nbg.onclick=()=>navAbrir(false);
+nav.addEventListener('click',e=>{if(movel()&&e.target.closest('a'))setTimeout(()=>navAbrir(false),60)});
+$('#busca').addEventListener('keydown',e=>{if(e.key==='Enter'&&movel())navAbrir(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('navopen'))navAbrir(false)});
+matchMedia('(max-width:760px)').addEventListener?.('change',()=>navAbrir(false));
+// ---------- Aplicativo instalável (PWA) ----------
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 rota(); rota.pronto=true; $('#peso').focus();
 }
 </script>
