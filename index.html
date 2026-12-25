@@ -175,6 +175,11 @@ footer{max-width:1500px;margin:auto;padding:0 18px 30px;color:var(--mut);font-si
 .iot .wrap{grid-template-columns:250px minmax(0,1fr)}.iot .rx{display:none}
 @media(max-width:760px){.iot .wrap{grid-template-columns:minmax(0,1fr)}}
 .iotf{width:100%;height:1400px;border:1px solid var(--line);border-radius:14px;background:#fff;display:block}
+.pix{margin-top:14px;background:linear-gradient(90deg,#e3f5ee,#f2fcd9);border:2px solid #0f7a55;border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;color:var(--ink);font-size:14.5px}
+.pix h2{margin:0;font-size:18px;color:#0f7a55}.pix p{margin:4px 0 8px;color:#3b4a5d}
+.pix-k{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pix-k span{font-weight:700}.pix-k code{background:#fff;border:1px dashed #0f7a55;border-radius:8px;padding:6px 10px;font:600 14px Consolas,monospace;word-break:break-all;user-select:all}
+.pix-k .mbt{background:#0f7a55}
+.pixlink{display:block;margin:12px 4px 4px;padding:9px 10px;border-radius:10px;background:#e3f5ee;border:1px solid #0f7a55;color:#0f7a55;font-weight:800;font-size:13.5px;text-align:center;text-decoration:none}
 .rep{margin-top:14px;background:#fff;border:2px solid #111;border-radius:14px;padding:14px 16px;display:grid;gap:12px;color:var(--ink);font-size:14.5px}
 .rep-h{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.rep h2{margin:0;font-size:18px;color:var(--red)}.rep-h p{margin:4px 0 0;color:var(--mut)}
 .lnk{border:0;background:none;color:var(--pri);font-weight:700;padding:0;text-decoration:underline}
@@ -193,7 +198,7 @@ footer{max-width:1500px;margin:auto;padding:0 18px 30px;color:var(--mut);font-si
 </div></header>
 
 <div class="wrap">
-  <nav class="side" aria-label="Categorias"><input class="busca" id="busca" type="search" placeholder="Buscar medicamento…" autocomplete="off"><div id="menu"></div></nav>
+  <nav class="side" aria-label="Categorias"><input class="busca" id="busca" type="search" placeholder="Buscar medicamento…" autocomplete="off"><div id="menu"></div><a href="#pix" class="pixlink" id="pixlink">💚 Contribua com nosso projeto (PIX)</a></nav>
   <main id="main"></main>
   <aside class="rx">
     <h2>Receita</h2>
@@ -206,6 +211,11 @@ footer{max-width:1500px;margin:auto;padding:0 18px 30px;color:var(--mut);font-si
   </aside>
 </div>
 <footer>Ferramenta de apoio ao cálculo, baseada na planilha da unidade revisada com referências pediátricas. Confira a apresentação disponível, a bula e o quadro clínico antes de prescrever. Gotas: o número de gotas por mL varia entre fabricantes.
+<section class="pix" id="pix" aria-labelledby="pix-t">
+ <div class="pix-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#0f7a55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/><path d="M9 11.5h6M12 8.5v6"/></svg></div>
+ <div class="pix-t"><h2 id="pix-t">Contribua com nosso projeto (PIX)</h2><p>Este app é gratuito e feito por profissionais do SUS. Se ele te ajuda no plantão, considere apoiar com qualquer valor.</p>
+  <div class="pix-k"><span>Chave PIX (aleatória):</span><code id="pix-chave">dc7e6c36-9148-41cf-b3b9-f3713b4bbb91</code><button type="button" class="mbt" id="pix-copiar">Copiar chave PIX</button></div></div>
+</section>
 <section class="rep" id="rep" aria-labelledby="rep-t">
  <div class="rep-h"><div><h2 id="rep-t">⚠ Reportar erro ou inconsistência</h2><p>Revisor: encontrou dose, diluição, informação desatualizada ou erro de digitação? Descreva abaixo e clique em "Enviar relato". A página atual é preenchida automaticamente.</p></div><button type="button" class="mbt" id="rep-abrir" aria-expanded="false">Reportar erro</button></div>
  <form id="rep-f" class="fg" hidden autocomplete="off">
@@ -1874,6 +1884,10 @@ $('#rep').addEventListener('click',async e=>{const b=e.target.closest('[data-rep
   catch(err){st.style.color='var(--red)';st.textContent=navigator.onLine===false?'Sem internet. Conecte-se e clique em "Enviar relato" de novo (o texto foi mantido).':'Não foi possível enviar agora. Tente de novo em alguns minutos (o texto foi mantido).'}
   finally{b.disabled=false}});
 addEventListener('hashchange',()=>{const f=$('#rep-f');if(f&&!f.hidden)$('#rep-onde').value=repOnde()});
+// ---------- PIX ----------
+const PIX_CHAVE='dc7e6c36-9148-41cf-b3b9-f3713b4bbb91';
+$('#pix-copiar').onclick=async()=>{try{await navigator.clipboard.writeText(PIX_CHAVE)}catch{const x=document.createElement('textarea');x.value=PIX_CHAVE;document.body.append(x);x.select();document.execCommand('copy');x.remove()}toast('Chave PIX copiada. Cole no app do seu banco em "Pix → Pagar com chave". Obrigado!')};
+$('#pixlink').onclick=e=>{e.preventDefault();$('#pix').scrollIntoView({behavior:'smooth',block:'center'})};
 rota(); rota.pronto=true; $('#peso').focus();
 }
 </script>
