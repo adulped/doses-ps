@@ -207,7 +207,7 @@ footer{max-width:1500px;margin:auto;padding:0 18px 30px;color:var(--mut);font-si
 </div>
 <footer>Ferramenta de apoio ao cálculo, baseada na planilha da unidade revisada com referências pediátricas. Confira a apresentação disponível, a bula e o quadro clínico antes de prescrever. Gotas: o número de gotas por mL varia entre fabricantes.
 <section class="rep" id="rep" aria-labelledby="rep-t">
- <div class="rep-h"><div><h2 id="rep-t">⚠ Reportar erro ou inconsistência</h2><p>Revisor: encontrou dose, diluição, informação desatualizada ou erro de digitação? Descreva abaixo e envie. A página atual é preenchida automaticamente.</p></div><button type="button" class="mbt" id="rep-abrir" aria-expanded="false">Reportar erro</button></div>
+ <div class="rep-h"><div><h2 id="rep-t">⚠ Reportar erro ou inconsistência</h2><p>Revisor: encontrou dose, diluição, informação desatualizada ou erro de digitação? Descreva abaixo e clique em "Enviar relato". A página atual é preenchida automaticamente.</p></div><button type="button" class="mbt" id="rep-abrir" aria-expanded="false">Reportar erro</button></div>
  <form id="rep-f" class="fg" hidden autocomplete="off">
   <label>Seu nome / CRM (opcional)<input name="rev" placeholder="Ex.: Dra. Ana – CRM-RN 0000"></label>
   <label>Tipo de problema *<select name="tipo"><option>Dose errada</option><option>Diluição / preparo</option><option>Indicação ou contraindicação</option><option>Informação desatualizada</option><option>Cálculo pelo peso</option><option>Erro de digitação / texto</option><option>Falha no app (botão, tela)</option><option>Sugestão de inclusão</option><option>Outro</option></select></label>
@@ -216,13 +216,8 @@ footer{max-width:1500px;margin:auto;padding:0 18px 30px;color:var(--mut);font-si
   <label class="w">O que está errado *<textarea name="desc" placeholder="Copie o trecho e descreva o problema"></textarea></label>
   <label class="w">Correção sugerida<textarea name="corr" placeholder="Como deveria ficar"></textarea></label>
   <label class="w">Referência (bula, diretriz, artigo)<input name="ref" placeholder="Ex.: UpToDate 2026; bula Anvisa; SBP 2024"></label>
-  <div class="w acts" style="justify-content:flex-start">
-   <button type="button" class="mbt" data-rep="mail">Enviar por e-mail</button>
-   <button type="button" class="mbt" data-rep="whats" style="background:#128c3e">Enviar por WhatsApp</button>
-   <button type="button" class="mbt s" data-rep="copiar">Copiar texto</button>
-   <button type="button" class="mbt s" data-rep="git" id="rep-git" hidden>Abrir no GitHub</button>
-  </div>
-  <p class="w obs" style="margin:0">Os relatos ficam guardados também neste aparelho: <button type="button" class="lnk" data-rep="hist">ver histórico (<span id="rep-n">0</span>)</button> · <button type="button" class="lnk" data-rep="csv">exportar CSV</button></p>
+  <div class="w acts" style="justify-content:flex-start;align-items:center"><button type="button" class="mbt" data-rep="enviar" id="rep-env">Enviar relato</button><span id="rep-st" class="obs" role="status"></span></div>
+  <p class="w obs" style="margin:0">O relato é enviado direto ao administrador da página. Não inclua dados de pacientes.</p>
  </form>
 </section>
 </footer>
@@ -1863,27 +1858,21 @@ function iotLoad(){const f=$('#iotf');if(!f)return;if(!IOT_HTML)IOT_HTML=new Tex
     const fit=()=>{f.style.height=(d.documentElement.scrollHeight+4)+'px'};fit();new ResizeObserver(fit).observe(d.body);d.addEventListener('click',()=>setTimeout(fit,50))}catch(e){f.style.height='2200px'}};
   f.srcdoc=IOT_HTML}
 // ---------- Reportar erro ----------
-// Para receber os relatos direto, preencha abaixo (e-mail, WhatsApp com DDI+DDD, e o repositório do GitHub, se usar).
-const REPORTE={email:'saudeemforma1977@gmail.com',whats:'',github:''};
-const RK='dosesApp_relatos_v1';
-const repHist=()=>{try{return JSON.parse(localStorage.getItem(RK)||'[]')}catch{return []}};
-function repOnde(){let o=nomeCat(ST.view)||ST.view;if(ST.open){const m=MEDS.find(x=>x.id===ST.open)||ADU.find(x=>x.id===ST.open);if(m)o+=' › '+m.n;else if(String(ST.open).startsWith('D_'))o+=' › '+$('#lm-'+ST.open+' .nm2 b')?.textContent}return o}
-function repTxt(){const f=$('#rep-f').elements,v=n=>f[n].value.trim(),w=peso();
-  return ['RELATO DE ERRO – Doses de medicamentos: Adulto (PS) e Pediatria',`Data: ${new Date().toLocaleString('pt-BR')}`,`Revisor: ${v('rev')||'—'}`,`Tipo: ${v('tipo')}   Gravidade: ${v('grav')}`,`Onde: ${v('onde')}`,w?`Peso digitado no app: ${nf(w)} kg`:'','',`O que está errado:\n${v('desc')}`,v('corr')?`\nCorreção sugerida:\n${v('corr')}`:'',v('ref')?`\nReferência: ${v('ref')}`:''].filter(x=>x!=='').join('\n')}
-function repOk(){const f=$('#rep-f').elements;if(!f.onde.value.trim()||!f.desc.value.trim()){toast('Preencha onde está o erro e o que está errado.');return false}return true}
-function repSalvar(){const f=$('#rep-f').elements,h=repHist();h.push({d:new Date().toISOString(),rev:f.rev.value,tipo:f.tipo.value,grav:f.grav.value,onde:f.onde.value,desc:f.desc.value,corr:f.corr.value,ref:f.ref.value});try{localStorage.setItem(RK,JSON.stringify(h))}catch{}$('#rep-n').textContent=h.length}
-$('#rep-n').textContent=repHist().length;if(REPORTE.github)$('#rep-git').hidden=false;
-$('#rep-abrir').onclick=()=>{const f=$('#rep-f'),ab=f.hidden;f.hidden=!ab;$('#rep-abrir').setAttribute('aria-expanded',ab);if(ab){$('#rep-onde').value=repOnde();f.elements.desc.focus()}};
-$('#rep').addEventListener('click',async e=>{const b=e.target.closest('[data-rep]');if(!b)return;const a=b.dataset.rep;
-  if(a==='hist'){const h=repHist();if(!h.length)return toast('Nenhum relato neste aparelho.');alert(h.slice(-20).reverse().map(r=>`${new Date(r.d).toLocaleString('pt-BR')} · ${r.grav} · ${r.tipo}\n${r.onde}\n${r.desc}`).join('\n\n────────\n\n'));return}
-  if(a==='csv'){const h=repHist();if(!h.length)return toast('Nenhum relato neste aparelho.');const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const t='\ufeff'+['Data;Revisor;Tipo;Gravidade;Onde;Erro;Correção;Referência',...h.map(r=>[new Date(r.d).toLocaleString('pt-BR'),r.rev,r.tipo,r.grav,r.onde,r.desc,r.corr,r.ref].map(q).join(';'))].join('\r\n');const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));l.download='relatos-de-erro.csv';l.click();return}
-  if(!repOk())return;const t=repTxt(),f=$('#rep-f').elements,assunto=`[${f.grav.value}] Erro no app de doses: ${f.onde.value}`.slice(0,140);
-  if(a==='copiar'){try{await navigator.clipboard.writeText(t)}catch{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}toast('Relato copiado. Cole no e-mail, WhatsApp ou onde preferir.')}
-  else if(a==='mail')location.href=`mailto:${REPORTE.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(t)}`;
-  else if(a==='whats')window.open(`https://wa.me/${REPORTE.whats.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`,'_blank');
-  else if(a==='git')window.open(`${REPORTE.github.replace(/\/$/,'')}/issues/new?title=${encodeURIComponent(assunto)}&body=${encodeURIComponent(t)}`,'_blank');
-  repSalvar();if(a!=='copiar')toast('Relato preparado. Confira e envie no aplicativo que abriu.');
-  for(const n of ['desc','corr','ref'])f[n].value=''});
+// Envio via FormSubmit (formsubmit.co): o e-mail do administrador não aparece na tela.
+// Depois de ativar, troque REP_DEST pelo código aleatório que a FormSubmit enviar por e-mail.
+const REP_DEST=atob('c2F1ZGVlbWZvcm1hMTk3N0BnbWFpbC5jb20=');
+function repOnde(){let o=nomeCat(ST.view)||ST.view;if(ST.open){const m=MEDS.find(x=>x.id===ST.open)||ADU.find(x=>x.id===ST.open);if(m)o+=' › '+m.n;else if(String(ST.open).startsWith('D_'))o+=' › '+($('#lm-'+ST.open+' .nm2 b')?.textContent||'')}return o}
+$('#rep-abrir').onclick=()=>{const f=$('#rep-f'),ab=f.hidden;f.hidden=!ab;$('#rep-abrir').setAttribute('aria-expanded',ab);if(ab){$('#rep-onde').value=repOnde();$('#rep-st').textContent='';f.elements.desc.focus()}};
+$('#rep').addEventListener('click',async e=>{const b=e.target.closest('[data-rep="enviar"]');if(!b)return;const f=$('#rep-f').elements,v=n=>f[n].value.trim(),st=$('#rep-st');
+  if(!v('onde')||!v('desc')){st.textContent='Preencha onde está o erro e o que está errado.';st.style.color='var(--red)';return}
+  const w=peso(),dados={_subject:`[${v('grav')}] Erro no app de doses: ${v('onde')}`.slice(0,150),_template:'table',_captcha:'false',
+    'Data':new Date().toLocaleString('pt-BR'),'Revisor':v('rev')||'—','Tipo':v('tipo'),'Gravidade':v('grav'),'Onde':v('onde'),'O que está errado':v('desc'),'Correção sugerida':v('corr')||'—','Referência':v('ref')||'—','Peso digitado no app':w?nf(w)+' kg':'—'};
+  b.disabled=true;st.style.color='var(--mut)';st.textContent='Enviando…';
+  try{const r=await fetch('https://formsubmit.co/ajax/'+REP_DEST,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(dados)});
+    const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'falha');
+    st.style.color='var(--grn)';st.textContent='✓ Relato enviado ao administrador. Obrigado!';for(const n of ['desc','corr','ref'])f[n].value=''}
+  catch(err){st.style.color='var(--red)';st.textContent=navigator.onLine===false?'Sem internet. Conecte-se e clique em "Enviar relato" de novo (o texto foi mantido).':'Não foi possível enviar agora. Tente de novo em alguns minutos (o texto foi mantido).'}
+  finally{b.disabled=false}});
 addEventListener('hashchange',()=>{const f=$('#rep-f');if(f&&!f.hidden)$('#rep-onde').value=repOnde()});
 rota(); rota.pronto=true; $('#peso').focus();
 }
